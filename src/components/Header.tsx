@@ -1,32 +1,28 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import blazeLogo from "@/assets/blaze-logo.png";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Growth Programs", href: "#growth" },
-  { label: "Services", href: "#services" },
-  { label: "Branding", href: "#branding" },
-  { label: "Web Development", href: "#web" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Growth Programs", href: "/growth-programs" },
+  { label: "Services", href: "/services" },
+  { label: "Branding", href: "/branding" },
+  { label: "Clients", href: "/clients" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const handleNavClick = (href: string) => {
-    setIsMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <>
@@ -41,28 +37,32 @@ const Header = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-2" data-cursor-hover>
+          <Link to="/" className="flex items-center gap-2" data-cursor-hover>
             <img src={blazeLogo} alt="Blaze Logo" className="h-10 md:h-12 w-auto" />
-          </a>
+          </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
             {navItems.map((item) => (
-              <button
+              <Link
                 key={item.label}
-                onClick={() => handleNavClick(item.href)}
-                className="text-sm font-medium text-foreground/80 hover:text-foreground line-reveal transition-colors duration-300 pb-1"
+                to={item.href}
+                className={`text-sm font-medium line-reveal transition-colors duration-300 pb-1 ${
+                  location.pathname === item.href
+                    ? "text-foreground"
+                    : "text-foreground/80 hover:text-foreground"
+                }`}
                 data-cursor-hover
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
-            <button
-              onClick={() => handleNavClick("#contact")}
+            <Link
+              to="/contact"
               className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium hover:opacity-90 transition-opacity"
               data-cursor-hover
             >
               Get Started
-            </button>
+            </Link>
           </nav>
 
           <button
@@ -86,16 +86,20 @@ const Header = () => {
             className="fixed inset-0 z-[99] bg-background flex flex-col items-center justify-center gap-8"
           >
             {navItems.map((item, i) => (
-              <motion.button
+              <motion.div
                 key={item.label}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                onClick={() => handleNavClick(item.href)}
-                className="text-2xl font-heading font-medium text-foreground"
               >
-                {item.label}
-              </motion.button>
+                <Link
+                  to={item.href}
+                  onClick={() => setIsMobileOpen(false)}
+                  className="text-2xl font-heading font-medium text-foreground"
+                >
+                  {item.label}
+                </Link>
+              </motion.div>
             ))}
           </motion.div>
         )}

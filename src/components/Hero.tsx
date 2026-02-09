@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
@@ -29,23 +30,12 @@ const Hero = () => {
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-6"
-        >
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase border border-border text-muted-foreground">
-            Precision in Every Pixel
-          </span>
-        </motion.div>
-
+      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 text-center pt-24">
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold leading-[0.95] tracking-tight mb-8"
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold leading-[1.05] tracking-tight mb-8"
         >
           <span className="text-foreground">We Build</span>
           <br />
@@ -57,8 +47,8 @@ const Hero = () => {
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed"
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
         >
           Marketing is not about posting content. It is about building demand,
           attention, and conversions that transform your brand into a digital
@@ -68,32 +58,32 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="group bg-primary text-primary-foreground px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-2 hover:opacity-90 transition-all"
             data-cursor-hover
           >
             Book a Free Strategy Call
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a
-            href="#growth"
+          </Link>
+          <Link
+            to="/growth-programs"
             className="text-foreground px-8 py-4 rounded-full text-base font-medium border border-border hover:border-foreground/30 transition-colors"
             data-cursor-hover
           >
             Explore Programs
-          </a>
+          </Link>
         </motion.div>
 
         {/* Stats */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12"
+          transition={{ duration: 1, delay: 1 }}
+          className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12"
         >
           {[
             { number: "50+", label: "Brands Scaled" },
@@ -105,7 +95,7 @@ const Hero = () => {
               key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.4 + i * 0.15 }}
+              transition={{ delay: 1.2 + i * 0.15 }}
               className="text-center"
             >
               <div className="text-3xl md:text-4xl font-heading font-bold text-foreground">

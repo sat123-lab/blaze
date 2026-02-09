@@ -1,19 +1,32 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import blazeLogo from "@/assets/blaze-logo.png";
 
 const footerLinks = [
   {
     title: "Programs",
-    links: ["Brand Starter", "Brand Dominator", "Custom Growth"],
+    links: [
+      { label: "Brand Starter", href: "/growth-programs" },
+      { label: "Brand Dominator", href: "/growth-programs" },
+    ],
   },
   {
     title: "Services",
-    links: ["Campaign Launch", "Content Production", "Performance Ads", "Web Development"],
+    links: [
+      { label: "Campaign Launch", href: "/services" },
+      { label: "Content Production", href: "/services" },
+      { label: "Performance Ads", href: "/services" },
+      { label: "Visual Identity", href: "/services" },
+    ],
   },
   {
-    title: "Branding",
-    links: ["Brand Strategy", "Visual Identity", "Packaging Design", "Brand Kit"],
+    title: "Company",
+    links: [
+      { label: "Our Clients", href: "/clients" },
+      { label: "Branding Process", href: "/branding" },
+      { label: "Contact Us", href: "/contact" },
+    ],
   },
 ];
 
@@ -68,14 +81,14 @@ const Footer = () => {
               <h4 className="font-heading font-semibold text-sm mb-4">{col.title}</h4>
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
                       className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors duration-300"
                       data-cursor-hover
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

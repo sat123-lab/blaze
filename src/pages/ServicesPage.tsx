@@ -10,7 +10,7 @@ const ServicesPage = () => {
     <>
       <CustomCursor />
       <Header />
-      <main className="pt-24">
+      <main className="pt-20">
         <Services />
       </main>
       <Footer />

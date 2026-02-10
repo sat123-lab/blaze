@@ -122,7 +122,7 @@
 @layer components {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--blaze-navy)), hsl(var(--blaze-teal)));
+    background-image: linear-gradient(135deg, hsl(var(--blaze-teal)), hsl(var(--blaze-teal-light)));
   }
 
   .bg-gradient-blaze {
@@ -162,10 +162,47 @@
     backdrop-filter: blur(20px);
     border: 1px solid hsl(var(--border) / 0.5);
   }
+
+  /* Marquee animation */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee linear infinite;
+  }
+
+  /* 3D tilt card */
+  .tilt-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.5s ease;
+  }
+  .tilt-card:hover {
+    transform: rotateY(-3deg) rotateX(3deg) translateZ(10px);
+  }
+
+  /* Text reveal clip */
+  .text-reveal-mask {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .text-reveal-mask.revealed {
+    clip-path: inset(0 0% 0 0);
+  }
 }
 
 @layer utilities {
   .mask-gradient {
     mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
   }
 }

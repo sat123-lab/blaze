@@ -2,7 +2,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useRef } from "react";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-bg-new.jpg";
+import blazeLogo from "@/assets/blaze-logo.png";
 
 const Hero = () => {
   const ref = useRef(null);
@@ -23,44 +24,39 @@ const Hero = () => {
       style={{ background: "hsl(var(--blaze-navy))" }}
     >
       {/* Parallax background image */}
-      <motion.div
-        className="absolute inset-0 z-0"
-        style={{ y: bgY }}
-      >
-        <img
-          src={heroBg}
-          alt=""
-          className="w-full h-[120%] object-cover opacity-40"
-        />
+      <motion.div className="absolute inset-0 z-0" style={{ y: bgY }}>
+        <img src={heroBg} alt="" className="w-full h-[120%] object-cover opacity-35" />
       </motion.div>
 
       {/* Gradient overlays */}
       <div className="absolute inset-0 z-[1]" style={{
-        background: "linear-gradient(180deg, hsl(var(--blaze-navy) / 0.5) 0%, hsl(var(--blaze-navy) / 0.8) 50%, hsl(var(--blaze-navy)) 100%)"
+        background: "linear-gradient(180deg, hsl(var(--blaze-navy) / 0.3) 0%, hsl(var(--blaze-navy) / 0.7) 50%, hsl(var(--blaze-navy)) 100%)"
       }} />
       <div className="absolute inset-0 z-[1]" style={{
-        background: "radial-gradient(ellipse at 30% 50%, hsl(var(--blaze-teal) / 0.08) 0%, transparent 60%)"
+        background: "radial-gradient(ellipse at 30% 50%, hsl(var(--blaze-teal) / 0.1) 0%, transparent 60%)"
       }} />
 
       {/* Animated floating particles */}
-      {[...Array(5)].map((_, i) => (
+      {[...Array(6)].map((_, i) => (
         <motion.div
           key={i}
-          className="absolute w-1 h-1 rounded-full z-[2]"
+          className="absolute rounded-full z-[2]"
           style={{
-            background: "hsl(var(--blaze-teal) / 0.4)",
-            top: `${20 + i * 15}%`,
-            left: `${10 + i * 20}%`,
+            background: "hsl(var(--blaze-teal) / 0.3)",
+            width: `${2 + i * 0.5}px`,
+            height: `${2 + i * 0.5}px`,
+            top: `${15 + i * 13}%`,
+            left: `${8 + i * 18}%`,
           }}
           animate={{
-            y: [0, -30, 0],
-            opacity: [0.2, 0.6, 0.2],
+            y: [0, -40, 0],
+            opacity: [0.15, 0.5, 0.15],
           }}
           transition={{
-            duration: 3 + i,
+            duration: 4 + i,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: i * 0.5,
+            delay: i * 0.7,
           }}
         />
       ))}
@@ -70,58 +66,77 @@ const Hero = () => {
         className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 text-center"
         style={{ y: textY, opacity, scale }}
       >
+        {/* Logo - larger and prominent */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-6"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="mb-10"
         >
-          <span
-            className="inline-block text-xs font-medium tracking-[0.3em] uppercase px-5 py-2 rounded-full border"
-            style={{
-              color: "hsl(var(--blaze-teal-light))",
-              borderColor: "hsl(var(--blaze-teal) / 0.3)",
-              background: "hsl(var(--blaze-teal) / 0.05)",
-            }}
-          >
-            Premium Branding & Marketing Agency
-          </span>
+          <img
+            src={blazeLogo}
+            alt="Blaze"
+            className="h-16 md:h-20 lg:h-24 w-auto mx-auto brightness-0 invert drop-shadow-lg"
+          />
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-heading font-bold leading-[0.95] tracking-tight mb-8"
-          style={{ color: "hsl(0 0% 100%)" }}
-        >
-          We Build
-          <br />
-          <span className="text-gradient">Brands That</span>
-          <br />
-          Dominate
-        </motion.h1>
+        {/* Headline with 3D depth animation */}
+        <div className="perspective-1000">
+          <motion.h1
+            initial={{ opacity: 0, rotateX: 15, y: 80 }}
+            animate={{ opacity: 1, rotateX: 0, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-heading font-bold leading-[0.92] tracking-tight mb-10 preserve-3d"
+            style={{ color: "hsl(0 0% 100%)" }}
+          >
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Where Strategy
+            </motion.span>
+            <motion.span
+              className="block text-gradient"
+              initial={{ opacity: 0, y: 50, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Meets Precision
+            </motion.span>
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.1, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              style={{ color: "hsl(0 0% 100% / 0.9)" }}
+            >
+              Brands Rise
+            </motion.span>
+          </motion.h1>
+        </div>
 
         <motion.p
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.8, delay: 1.0 }}
           className="text-base md:text-lg max-w-xl mx-auto mb-12 leading-relaxed"
-          style={{ color: "hsl(0 0% 100% / 0.55)" }}
+          style={{ color: "hsl(0 0% 100% / 0.5)" }}
         >
           Strategy-led creative solutions that transform brands into market leaders.
-          Every pixel, every campaign — engineered for dominance.
+          Every campaign, every pixel — engineered for dominance.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
+          transition={{ duration: 0.8, delay: 1.2 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <Link
             to="/contact"
-            className="group px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-3 transition-all duration-300"
+            className="group px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-3 transition-all duration-300 hover:shadow-lg hover:shadow-blaze-teal/20"
             style={{
               background: "linear-gradient(135deg, hsl(var(--blaze-teal)), hsl(var(--blaze-teal-light)))",
               color: "hsl(0 0% 100%)",
@@ -140,7 +155,7 @@ const Hero = () => {
             }}
             data-cursor-hover
           >
-            View Our Work
+            Explore Services
           </Link>
         </motion.div>
       </motion.div>

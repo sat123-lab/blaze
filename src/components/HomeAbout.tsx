@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
-import aboutImg from "@/assets/about-img.jpg";
+import aboutImg from "@/assets/brandingimages/ChatGPT Image Jul 8, 2026, 06_47_54 PM.png";
 
 const HomeAbout = () => {
   const ref = useRef(null);

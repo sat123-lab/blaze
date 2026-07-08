@@ -2,7 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import blazeLogo from "@/assets/ChatGPT_Image_Jul_8__2026__03_32_35_PM-removebg-preview.png";
+import blazeLogo from "@/assets/new logos/blazemainheaderlogo-removebg-preview.png";
 
 const footerLinks = [
   {
@@ -112,7 +112,7 @@ const Footer = () => {
             transition={{ duration: 0.6 }}
             className="md:col-span-2"
           >
-            <img src={blazeLogo} alt="Blaze" className="h-12 md:h-14 w-auto mb-5" />
+            <img src={blazeLogo} alt="Blaze" className="h-20 md:h-24 w-auto mb-5" />
             <p className="text-white/60 text-sm leading-relaxed max-w-sm">
               Strategy-led digital marketing, branding, and web development for businesses that want clarity,
               consistency, and measurable growth.
@@ -150,15 +150,11 @@ const Footer = () => {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4"
+          className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-center gap-4"
         >
           <p className="text-xs text-white/40">
             © 2025 Blaze. All rights reserved. Precision in Every Pixel.
           </p>
-          <div className="flex gap-6">
-            <a href="#" className="text-xs text-white/40 hover:text-white transition-colors" data-cursor-hover>Privacy</a>
-            <a href="#" className="text-xs text-white/40 hover:text-white transition-colors" data-cursor-hover>Terms</a>
-          </div>
         </motion.div>
       </div>
     </footer>

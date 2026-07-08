@@ -3,8 +3,8 @@ import { useRef, useState } from "react";
 import { ArrowRight, Palette, Newspaper, Video, MapPin, Share2, Search, BarChart3, FileText, Mail, Globe, Calendar, Sparkles, Handshake } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import svcBranding from "@/assets/svc-branding.jpg";
-import svcPrint from "@/assets/svc-print.jpg";
+import svcBranding from "@/assets/brandingimages/ChatGPT Image Jul 8, 2026, 08_06_32 PM.png";
+import svcPrint from "@/assets/brandingimages/ChatGPT Image Jul 8, 2026, 08_08_59 PM.png";
 import svcVideo from "@/assets/svc-video.jpg";
 import svcSocial from "@/assets/svc-social.jpg";
 import svcSeo from "@/assets/svc-seo.jpg";

@@ -60,7 +60,7 @@ const Contact = () => {
             sharp brand communication, and campaigns that turn attention into real business growth.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-8">
-            {["Digital Marketing", "Web Development", "Brand Strategy", "Performance Campaigns"].map((item) => (
+            {["Social Media Marketing", "Web Development", "Brand Strategy", "Performance Campaigns"].map((item) => (
               <span
                 key={item}
                 className="px-4 py-2 rounded-full text-sm font-medium border border-border bg-white/80 text-foreground shadow-sm"

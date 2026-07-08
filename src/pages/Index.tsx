@@ -6,14 +6,12 @@ import HomeWork from "@/components/HomeWork";
 import HomeClients from "@/components/HomeClients";
 import HomeCTA from "@/components/HomeCTA";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollToTop from "@/components/ScrollToTop";
 
 const Index = () => {
   return (
     <>
-      <CustomCursor />
       <Header />
       <main>
         <Hero />

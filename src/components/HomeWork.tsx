@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
 import work1 from "@/assets/work-1.jpg";
 import work2 from "@/assets/work-2.jpg";
-import work3 from "@/assets/work-3.jpg";
+import work3 from "@/assets/brandingimages/ChatGPT Image Jul 8, 2026, 08_14_53 PM.png";
 
 const projects = [
   {

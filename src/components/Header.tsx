@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import blazeLogo from "@/assets/blaze-logo.png";
+import blazeLogo from "@/assets/ChatGPT_Image_Jul_8__2026__03_32_35_PM-removebg-preview.png";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -15,20 +15,40 @@ const navItems = [
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    // Only apply scroll behavior on home page
+    if (!isHomePage) {
+      setIsVisible(true);
+      setIsScrolled(true);
+      return;
+    }
+
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 50;
+      setIsScrolled(scrolled);
+      
+      // Show header only when scrolled down on home page
+      if (scrolled && !isVisible) {
+        setIsVisible(true);
+      } else if (!scrolled && isVisible) {
+        setIsVisible(false);
+      }
+    };
+    
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isVisible, isHomePage]);
 
   return (
     <>
       <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+        initial={isHomePage ? { y: -100 } : { y: 0 }}
+        animate={{ y: isVisible ? 0 : -100 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
           isScrolled
@@ -38,7 +58,7 @@ const Header = () => {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2" data-cursor-hover>
-            <img src={blazeLogo} alt="Blaze Logo" className="h-10 md:h-12 w-auto" />
+            <img src={blazeLogo} alt="Blaze Logo" className="h-14 md:h-16 lg:h-18 w-auto" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
@@ -46,23 +66,16 @@ const Header = () => {
               <Link
                 key={item.label}
                 to={item.href}
-                className={`text-sm font-medium line-reveal transition-colors duration-300 pb-1 ${
+                className={`relative text-base font-medium transition-colors duration-300 pb-2 ${
                   location.pathname === item.href
-                    ? "text-foreground"
-                    : "text-foreground/80 hover:text-foreground"
+                    ? "text-foreground after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:rounded-full after:bg-blaze-teal"
+                    : "text-foreground/95 hover:text-foreground after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:rounded-full after:bg-blaze-teal after:transition-all after:duration-300 hover:after:w-full"
                 }`}
                 data-cursor-hover
               >
                 {item.label}
               </Link>
             ))}
-            <Link
-              to="/contact"
-              className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium hover:opacity-90 transition-opacity"
-              data-cursor-hover
-            >
-              Get Started
-            </Link>
           </nav>
 
           <button

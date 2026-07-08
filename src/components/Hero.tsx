@@ -2,8 +2,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useRef } from "react";
-import heroBg from "@/assets/hero-bg-new.jpg";
-import blazeLogo from "@/assets/blaze-logo.png";
+import heroBg from "@/background/blazel3.jpg";
+import blazeLogo from "@/assets/blazepnglogo.png";
 
 const Hero = () => {
   const ref = useRef(null);
@@ -76,7 +76,7 @@ const Hero = () => {
           <img
             src={blazeLogo}
             alt="Blaze"
-            className="h-16 md:h-20 lg:h-24 w-auto mx-auto brightness-0 invert drop-shadow-lg"
+            className="h-32 md:h-40 lg:h-48 xl:h-56 w-80 md:w-96 lg:w-[28rem] xl:w-[32rem] mx-auto brightness-0 invert drop-shadow-lg object-contain"
           />
         </motion.div>
 
@@ -86,7 +86,7 @@ const Hero = () => {
             initial={{ opacity: 0, rotateX: 15, y: 80 }}
             animate={{ opacity: 1, rotateX: 0, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-heading font-bold leading-[0.92] tracking-tight mb-10 preserve-3d"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold leading-[0.92] tracking-tight mb-6 preserve-3d"
             style={{ color: "hsl(0 0% 100%)" }}
           >
             <motion.span
@@ -160,23 +160,6 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-      >
-        <div className="w-6 h-10 rounded-full border-2 flex items-start justify-center p-1.5"
-          style={{ borderColor: "hsl(0 0% 100% / 0.2)" }}
-        >
-          <motion.div
-            className="w-1.5 h-1.5 rounded-full"
-            style={{ background: "hsl(0 0% 100% / 0.4)" }}
-            animate={{ y: [0, 16, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
-        </div>
-      </motion.div>
     </section>
   );
 };

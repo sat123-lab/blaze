@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Palette, Target, Eye, Layers, BookOpen, RefreshCw, Globe, Rocket, Building2, User, Factory, Award, TrendingUp, Heart, BarChart3, CheckCircle } from "lucide-react";
 import brandingHero from "@/assets/branding-hero.jpg";
 import brandingStrategy from "@/assets/branding-strategy.jpg";
-import brandingProcess from "@/assets/branding-process.jpg";
+import blazeImage from "@/assets/blazeimage.jpeg";
 
 const brandingServices = [
   { icon: Target, title: "Brand Strategy", desc: "Define your market position, audience, and competitive edge with a data-driven strategy framework.", problem: "No clear direction or differentiation" },
@@ -101,7 +101,7 @@ const Process = () => {
               ))}
             </div>
             <div className="relative rounded-2xl overflow-hidden hidden lg:block">
-              <img src={brandingProcess} alt="Branding process" className="w-full object-cover rounded-2xl" />
+              <img src={blazeImage} alt="Branding process" className="w-full object-cover rounded-2xl" />
               <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, hsl(var(--blaze-navy) / 0.15), hsl(var(--blaze-teal) / 0.08))" }} />
             </div>
           </div>

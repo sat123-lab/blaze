@@ -50,32 +50,6 @@ const HomeAbout = () => {
               We don't just create campaigns — we architect brand ecosystems that generate
               demand, build trust, and drive measurable growth.
             </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="grid grid-cols-2 gap-8"
-            >
-              {[
-                { number: "50+", label: "Brands Scaled" },
-                { number: "200+", label: "Campaigns Launched" },
-                { number: "10M+", label: "Reach Generated" },
-                { number: "95%", label: "Client Retention" },
-              ].map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.5 + i * 0.1 }}
-                >
-                  <div className="text-2xl md:text-3xl font-heading font-bold text-foreground">
-                    {stat.number}
-                  </div>
-                  <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-                </motion.div>
-              ))}
-            </motion.div>
           </motion.div>
 
           {/* Image side with parallax */}

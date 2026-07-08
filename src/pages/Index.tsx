@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import HomeAbout from "@/components/HomeAbout";
 import HomeServices from "@/components/HomeServices";
 import HomeWork from "@/components/HomeWork";
-import ClientsSection from "@/components/Clients";
+import HomeClients from "@/components/HomeClients";
 import HomeCTA from "@/components/HomeCTA";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
@@ -20,7 +20,7 @@ const Index = () => {
         <HomeAbout />
         <HomeServices />
         <HomeWork />
-        <ClientsSection />
+        <HomeClients />
         <HomeCTA />
       </main>
       <Footer />

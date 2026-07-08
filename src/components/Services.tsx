@@ -1,6 +1,6 @@
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowRight, Palette, Newspaper, Video, MapPin, Share2, Search, BarChart3, FileText, Mail, Globe, Calendar, Sparkles, Handshake, Radio, ShoppingBag } from "lucide-react";
+import { ArrowRight, Palette, Newspaper, Video, MapPin, Share2, Search, BarChart3, FileText, Mail, Globe, Calendar, Sparkles, Handshake } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import svcBranding from "@/assets/svc-branding.jpg";
@@ -8,6 +8,7 @@ import svcPrint from "@/assets/svc-print.jpg";
 import svcVideo from "@/assets/svc-video.jpg";
 import svcSocial from "@/assets/svc-social.jpg";
 import svcSeo from "@/assets/svc-seo.jpg";
+import servicesBg from "@/background/blazel2.jpg";
 
 const services = [
   {
@@ -124,22 +125,6 @@ const services = [
     solution: "Strategic sponsorship identification, negotiation, activation planning, and performance measurement across sports, entertainment, and industry events.",
     approach: "ROI-driven sponsorship strategy with activation frameworks that maximize brand exposure and audience engagement at every touchpoint.",
   },
-  {
-    icon: Radio,
-    title: "Media Planning",
-    description: "Precision media planning that ensures your message reaches the right audience, at the right time, through the right channels — maximizing every impression.",
-    problem: "Fragmented media spending across channels without strategic coordination or measurement.",
-    solution: "Integrated media strategies spanning digital, print, broadcast, and outdoor — with detailed audience mapping, channel optimization, and budget allocation.",
-    approach: "Data-driven media planning using audience insights, competitive analysis, and multi-touch attribution for optimal channel mix and frequency.",
-  },
-  {
-    icon: ShoppingBag,
-    title: "Media Buying",
-    description: "Get the best placements at the best rates. Our media buying expertise ensures premium ad inventory at competitive prices across all channels.",
-    problem: "Overpaying for media placements while missing premium inventory opportunities.",
-    solution: "Negotiated media buying across television, radio, print, digital, and outdoor — leveraging industry relationships for preferred rates and premium positions.",
-    approach: "Programmatic and direct buying expertise combined with real-time optimization and transparent reporting for maximum media value.",
-  },
 ];
 
 const ServiceCard = ({ service, index }: { service: typeof services[0]; index: number }) => {
@@ -254,8 +239,23 @@ const Services = () => {
         className="relative min-h-[70vh] flex items-center justify-center overflow-hidden"
         style={{ background: "hsl(var(--blaze-navy))" }}
       >
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src={servicesBg}
+            alt="Services Background"
+            className="w-full h-full object-cover opacity-30"
+          />
+        </div>
+        
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 z-[1]"
+          style={{
+            background: "linear-gradient(180deg, hsl(var(--blaze-navy) / 0.5) 0%, hsl(var(--blaze-navy) / 0.8) 100%)"
+          }}
+        />
+        <div
+          className="absolute inset-0 z-[1] opacity-20"
           style={{
             backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--blaze-teal) / 0.3) 1px, transparent 0)`,
             backgroundSize: "40px 40px",
@@ -303,7 +303,7 @@ const Services = () => {
             className="text-base md:text-lg max-w-2xl mx-auto"
             style={{ color: "hsl(0 0% 100% / 0.5)" }}
           >
-            From brand strategy to media buying, we deliver end-to-end marketing solutions
+            From brand strategy to performance marketing, we deliver end-to-end marketing solutions
             that transform ambitious brands into market leaders.
           </motion.p>
         </motion.div>

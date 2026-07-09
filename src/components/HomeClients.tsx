@@ -17,9 +17,21 @@ const LOGO_SCALE: Record<string, number> = {
   "00e-bhagyanagar": 1.1,
 };
 
+const LOGOS_LAST = ["00-sportiffy", "00d-adc", "00e-bhagyanagar"];
+
 const clientLogos = Object.entries(logoModules)
   .filter(([path]) => !path.includes("-original"))
-  .sort(([a], [b]) => a.localeCompare(b))
+  .sort(([a], [b]) => {
+    const fileA = a.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
+    const fileB = b.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
+    const lastA = LOGOS_LAST.indexOf(fileA);
+    const lastB = LOGOS_LAST.indexOf(fileB);
+
+    if (lastA === -1 && lastB === -1) return a.localeCompare(b);
+    if (lastA === -1) return -1;
+    if (lastB === -1) return 1;
+    return lastA - lastB;
+  })
   .map(([path, src]) => {
     const file = path.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
     return {

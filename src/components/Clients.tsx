@@ -48,10 +48,7 @@ const clientLogos = [
   { src: newMoldtek, scale: 1 },
   { src: newNextstep, scale: 1 },
   { src: newOasis, scale: 1.4 },
-  { src: newSportiffy, scale: 1.2, darkBg: true },
   { src: newVanantharam, scale: 1 },
-  { src: extraAdc, scale: 1.15 },
-  { src: extraBhagyanagar, scale: 1.1, darkBg: true },
   // Existing logos
   { src: blogo1, scale: 1 },
   { src: blogo2, scale: 1 },
@@ -74,6 +71,9 @@ const clientLogos = [
   { src: client33, scale: 1 },
   { src: client35, scale: 1 },
   { src: client36, scale: 1 },
+  { src: newSportiffy, scale: 1.2, darkBg: true },
+  { src: extraAdc, scale: 1.15 },
+  { src: extraBhagyanagar, scale: 1.1, darkBg: true },
 ];
 
 const ClientsSection = () => {

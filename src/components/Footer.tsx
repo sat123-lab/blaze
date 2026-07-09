@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import blazeLogo from "@/assets/new logos/blazemainheaderlogo-removebg-preview.png";
+import { GLSLHills } from "@/components/GLSLHills";
 
 const footerLinks = [
   {
@@ -16,8 +17,7 @@ const footerLinks = [
   {
     title: "Services",
     links: [
-      { label: "Digital Marketing", href: "/services" },
-      { label: "Web Development", href: "/services" },
+      { label: "Social Media Marketing", href: "/services" },
       { label: "Brand Strategy", href: "/branding" },
       { label: "SEO", href: "/services" },
     ],
@@ -38,10 +38,19 @@ const Footer = () => {
 
   return (
     <footer
-      className="relative overflow-hidden"
+      className="relative overflow-hidden border-t border-white/20"
       style={{ background: "linear-gradient(180deg, hsl(var(--blaze-navy)), hsl(207 52% 16%))" }}
       ref={ref}
     >
+      <div className="absolute top-0 left-0 right-0 z-20 pointer-events-none">
+        <div className="h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+        <div className="h-px mt-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      </div>
+
+      <div className="absolute inset-0 pointer-events-none opacity-70">
+        <GLSLHills width="100%" height="100%" cameraZ={125} speed={0.35} />
+      </div>
+
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

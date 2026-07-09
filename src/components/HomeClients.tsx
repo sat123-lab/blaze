@@ -13,6 +13,8 @@ const LOGO_SCALE: Record<string, number> = {
   "00-sportiffy": 1.2,
   "00a-laya": 1.15,
   "00c-lemonridge": 1.35,
+  "00d-adc": 1.15,
+  "00e-bhagyanagar": 1.1,
 };
 
 const clientLogos = Object.entries(logoModules)
@@ -23,7 +25,7 @@ const clientLogos = Object.entries(logoModules)
     return {
       src,
       scale: LOGO_SCALE[file] ?? 1,
-      darkBg: file.includes("sportiffy"),
+      darkBg: file.includes("sportiffy") || file.includes("bhagyanagar"),
     };
   });
 

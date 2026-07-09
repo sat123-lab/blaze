@@ -66,6 +66,10 @@ const HomeCTA = () => {
           </Link>
         </motion.div>
       </div>
+
+      <div className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none">
+        <div className="h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+      </div>
     </section>
   );
 };
